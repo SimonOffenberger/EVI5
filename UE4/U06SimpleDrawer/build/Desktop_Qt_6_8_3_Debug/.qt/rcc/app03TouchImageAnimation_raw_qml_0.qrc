@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="/qt/qml/U03TouchImageAnimation/">
+    <file alias="Main.qml">/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer/Main.qml</file>
+    <file alias="MyContent1.qml">/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer/MyContent1.qml</file>
+    <file alias="MyContent2.qml">/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer/MyContent2.qml</file>
+    <file alias="cat-icon.png">/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer/cat-icon.png</file>
+  </qresource>
+</RCC>
+

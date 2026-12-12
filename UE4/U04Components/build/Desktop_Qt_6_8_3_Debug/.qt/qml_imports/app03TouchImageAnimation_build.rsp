@@ -1,0 +1,14 @@
+-rootPath
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components
+-cmake-output
+-output-file
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components/build/Desktop_Qt_6_8_3_Debug/.qt/qml_imports/app03TouchImageAnimation_build.cmake
+-importPath
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components/build/Desktop_Qt_6_8_3_Debug/U03TouchImageAnimation
+-importPath
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components/build/Desktop_Qt_6_8_3_Debug
+-importPath
+/home/simon/Qt/6.8.3/gcc_64/qml
+-qrcFiles
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components/build/Desktop_Qt_6_8_3_Debug/.qt/rcc/qmake_U03TouchImageAnimation.qrc
+/home/simon/Documents/GitHub/EVI5/UE4/U04Components/build/Desktop_Qt_6_8_3_Debug/.qt/rcc/app03TouchImageAnimation_raw_qml_0.qrc

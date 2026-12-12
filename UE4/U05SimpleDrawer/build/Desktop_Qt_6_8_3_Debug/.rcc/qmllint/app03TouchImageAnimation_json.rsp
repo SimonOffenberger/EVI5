@@ -1,0 +1,12 @@
+--bare
+-I
+/home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/build/Desktop_Qt_6_8_3_Debug
+-I
+/home/simon/Qt/6.8.3/gcc_64/qml
+--resource
+/home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/build/Desktop_Qt_6_8_3_Debug/.qt/rcc/qmake_U03TouchImageAnimation.qrc
+--resource
+/home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/build/Desktop_Qt_6_8_3_Debug/.qt/rcc/app03TouchImageAnimation_raw_qml_0.qrc
+/home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/Main.qml
+--json
+/home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/build/Desktop_Qt_6_8_3_Debug/app03TouchImageAnimation_qmllint.json

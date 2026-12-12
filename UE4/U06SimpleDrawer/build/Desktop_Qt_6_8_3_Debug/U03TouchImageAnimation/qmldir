@@ -1,0 +1,7 @@
+module U03TouchImageAnimation
+typeinfo app03TouchImageAnimation.qmltypes
+prefer :/qt/qml/U03TouchImageAnimation/
+Main 1.0 Main.qml
+MyContent1 1.0 MyContent1.qml
+MyContent2 1.0 MyContent2.qml
+

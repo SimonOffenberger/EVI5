@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_app03TouchImageAnimation_FILE /home/simon/Documents/GitHub/EVI5/UE4/U05SimpleDrawer/build/Desktop_Qt_6_8_3_Debug/app03TouchImageAnimation)
+set(__QT_DEPLOY_TARGET_app03TouchImageAnimation_TYPE EXECUTABLE)

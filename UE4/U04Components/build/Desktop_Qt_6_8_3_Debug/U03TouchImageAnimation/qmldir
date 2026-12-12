@@ -1,0 +1,7 @@
+module U03TouchImageAnimation
+typeinfo app03TouchImageAnimation.qmltypes
+prefer :/qt/qml/U03TouchImageAnimation/
+Main 1.0 Main.qml
+MyBlueButton 1.0 MyBlueButton.qml
+MyPurpleButton 1.0 MyPurpleButton.qml
+

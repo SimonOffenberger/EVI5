@@ -1,0 +1,28 @@
+[
+    {
+        "moduleFiles": [
+            {
+                "entries": [
+                    {
+                        "codegenSuccessfull": true,
+                        "column": 23,
+                        "durationMicroseconds": 120,
+                        "errorMessage": "",
+                        "functionName": "fill",
+                        "line": 14
+                    },
+                    {
+                        "codegenSuccessfull": true,
+                        "column": 23,
+                        "durationMicroseconds": 201,
+                        "errorMessage": "",
+                        "functionName": "onClicked",
+                        "line": 40
+                    }
+                ],
+                "filepath": "/home/simon/Documents/GitHub/EVI5/UE4/U04Components/Main.qml"
+            }
+        ],
+        "moduleId": "U03TouchImageAnimation(app03TouchImageAnimation)"
+    }
+]

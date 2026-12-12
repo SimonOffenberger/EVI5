@@ -1,0 +1,196 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-bd120895f989f6874990.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "U03TouchImageAnimation",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5,
+						6,
+						7,
+						8,
+						9,
+						10,
+						11,
+						12,
+						13,
+						14,
+						15
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "all_aotstats::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_aotstats-Debug-0d8cfaaa09ac93e265c0.json",
+					"name" : "all_aotstats",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint-Debug-3fe75798e33d4ee334ad.json",
+					"name" : "all_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_json-Debug-3f55e569d5b76cbe5370.json",
+					"name" : "all_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmllint_module-Debug-9ed622a62c9639c39fb6.json",
+					"name" : "all_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "all_qmltyperegistrations::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-all_qmltyperegistrations-Debug-d12f7427c5bf58d0204d.json",
+					"name" : "all_qmltyperegistrations",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation-Debug-c7a5aceb04a00c2944c7.json",
+					"name" : "app03TouchImageAnimation",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_autogen-Debug-f21982b0f8692cac4716.json",
+					"name" : "app03TouchImageAnimation_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_autogen_timestamp_deps-Debug-13881add6ba2f6953a09.json",
+					"name" : "app03TouchImageAnimation_autogen_timestamp_deps",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_copy_qml::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_copy_qml-Debug-56be2043fa45fd5f2ceb.json",
+					"name" : "app03TouchImageAnimation_copy_qml",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_copy_res::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_copy_res-Debug-582af07c9292b16d1d0b.json",
+					"name" : "app03TouchImageAnimation_copy_res",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_qmlimportscan::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_qmlimportscan-Debug-af2b32ae4c1f76ca4c09.json",
+					"name" : "app03TouchImageAnimation_qmlimportscan",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_qmllint::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_qmllint-Debug-d1ee3c83acfe78f6cc05.json",
+					"name" : "app03TouchImageAnimation_qmllint",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_qmllint_json::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_qmllint_json-Debug-cc48b38acc0390ccef49.json",
+					"name" : "app03TouchImageAnimation_qmllint_json",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_qmllint_module::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_qmllint_module-Debug-577ed1ce74fab80da75f.json",
+					"name" : "app03TouchImageAnimation_qmllint_module",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "app03TouchImageAnimation_qmltyperegistration::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-app03TouchImageAnimation_qmltyperegistration-Debug-bdf86b6773c0f7f79298.json",
+					"name" : "app03TouchImageAnimation_qmltyperegistration",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "module_app03TouchImageAnimation_aotstats_target::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-module_app03TouchImageAnimation_aotstats_target-Debug-08150372bd9930cdada0.json",
+					"name" : "module_app03TouchImageAnimation_aotstats_target",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer/build/Desktop_Qt_6_8_3_Debug",
+		"source" : "/home/simon/Documents/GitHub/EVI5/UE4/U06SimpleDrawer"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
