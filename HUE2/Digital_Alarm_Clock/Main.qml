@@ -20,6 +20,9 @@ ApplicationWindow {
     readonly property string drawerIcon: "\u2261"
     readonly property string backIcon: "<"
 
+    readonly property int pageDesignWidth: 640
+    readonly property int pageDesignHeight: 432
+
     Component.onCompleted: console.debug("[App] Digital Alarm Clock gestartet")
 
     header: ToolBar {
@@ -108,7 +111,10 @@ ApplicationWindow {
 
     StackLayout {
         id: stackLayout
-        anchors.fill: parent
+        anchors.centerIn: parent
+        width: Math.max(window.pageDesignWidth, parent.width)
+        height: Math.max(window.pageDesignHeight, parent.height)
+        scale: Math.min(1, parent.width / width, parent.height / height)
         currentIndex: initialPage
         onCurrentIndexChanged: console.debug("[Navigation] Seite:",
             window.pageTitles ? window.pageTitles[currentIndex] : currentIndex)
