@@ -1,42 +1,42 @@
 import QtQuick
 import QtQuick.Controls.Material
 import QtQuick.Controls
-import QtQuick.Layouts
 
 Item {
-
-    BackgroundImageAnimation{
+    BackgroundImageAnimation {
         anchors.fill: parent
-        srcImg1: "img/Background_Uhrzeit_1.png"
-        srcImg2: "img/Background_Uhrzeit_2.png"
-        pauseTime: 5000
         animationFadeTime: 1000
+        firstImageSource: "img/Background_Uhrzeit_1.png"
+        pauseTime: 5000
+        secondImageSource: "img/Background_Uhrzeit_2.png"
     }
-
 
     Rectangle {
         anchors.centerIn: parent
-        width: controls.implicitWidth + 36
+        color: Material.background
         height: controls.implicitHeight + 20
         radius: 6
-        color: Material.background
+        width: controls.implicitWidth + 36
 
         Column {
             id: controls
+
             anchors.centerIn: parent
 
             LedControl {
-                txt: "LED1"
-                ledColor: Material.color(Material.Green)
                 checked: true
+                ledColor: Material.color(Material.Green)
+                text: "LED1"
             }
+
             LedControl {
-                txt: "LED2"
                 ledColor: Material.color(Material.Orange)
+                text: "LED2"
             }
+
             LedControl {
-                txt: "LED3"
                 ledColor: Material.color(Material.Red)
+                text: "LED3"
             }
         }
     }

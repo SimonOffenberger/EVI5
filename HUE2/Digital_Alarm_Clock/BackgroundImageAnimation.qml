@@ -1,37 +1,37 @@
 import QtQuick
 
 Item {
+    id: root
 
-    id:root
-    property string srcImg1;
-    property string srcImg2;
-    property int pauseTime:5000;
-    property int animationFadeTime: 1000;
-
+    property int animationFadeTime: 1000
+    property string firstImageSource
+    property int pauseTime: 5000
+    property string secondImageSource
 
     Image {
         anchors.fill: parent
-        source: root.srcImg1
+        source: root.firstImageSource
     }
 
     Image {
         id: background2
+
         anchors.fill: parent
-        source: root.srcImg2
         opacity: 0
+        source: root.secondImageSource
 
         SequentialAnimation on opacity {
-            running: true
             loops: Animation.Infinite
+            running: true
 
             PauseAnimation {
                 duration: root.pauseTime
             }
 
             NumberAnimation {
+                duration: root.animationFadeTime
                 from: 0
                 to: 1
-                duration: root.animationFadeTime
             }
 
             PauseAnimation {
@@ -39,9 +39,9 @@ Item {
             }
 
             NumberAnimation {
+                duration: root.animationFadeTime
                 from: 1
                 to: 0
-                duration: root.animationFadeTime
             }
         }
     }

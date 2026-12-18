@@ -1,67 +1,157 @@
 \section{Aufgabenstellung}
-In dieser Übung soll ein einfacher Wecker mittels QT-Qick erstellt werden.
-Diese Übung umfasst hier nur das User Interface mit Java Script code ohne Backend Logik.
+In dieser Übung soll ein einfacher Wecker mittels Qt Quick erstellt werden.
+Diese Übung umfasst nur die Benutzeroberfläche mit JavaScript-Code ohne Backend-Logik.
 Diese Logik wird in der nächsten Übung implementiert.
 Für die Umsetzung der Übung wurde das Projekt \texttt{U06SimpleDrawer} als Ausgangsbasis verwendet.
-Weiters wurde für die Umsetzung das Layout in Componenten aufgeteilt, um die Wiederverwendbarkeit zu erhöhen.
-Die Seiten wurden mittels Stacklayout im Main.qml verwaltet.
-Für jede einzelne Seite wurde eine eigene QML Contant Page erstellt. 
+Weiters wurde für die Umsetzung das Layout in Komponenten aufgeteilt, um die Wiederverwendbarkeit zu erhöhen.
+Die Seiten wurden mittels \texttt{StackLayout} in \texttt{Main.qml} verwaltet.
+Für jede einzelne Seite wurde eine eigene QML-Inhaltsseite erstellt.
 Somit wird eine bessere Übersichtlichkeit und Wartbarkeit des Codes gewährleistet.
 
 \section{Umsetzung}
 \subsection{Current Time Page}
-% @ai hier bild von der Current Time Page einfügen
-%\bild{}{}{}
+\bild{desktop_01_uhrzeit_640x480.png}{Aktuelle Uhrzeit und Datum mit Sekundenring (Linux-Desktop).}{fig:uhrzeit}
 Für den Hintergrund wurde eine eigene Komponente \texttt{BackgroundImageAnimation.qml} erstellt, die den Hintergrund animiert.
-Dieser wird bei der Verwendung 2 Bilder als Quelle für die Animation bereitgestellt.
-Für die Anzeige der aktuellen Uhrzeit wurde die Klasse \texttt{Date} von Java Script verwendet.
-Mittels Date lässt sich die aktuelle Uhrzeit auslesen und in der gewünschten Form darstellen.
-Die Uhrzeit wird mittels Timer jede Sekunde aktualisiert.
+Dieser Komponente werden bei der Verwendung zwei Bilder als Quellen für die Animation bereitgestellt.
+Für die Anzeige der aktuellen Uhrzeit wurde die Klasse \texttt{Date} von JavaScript verwendet.
+Mittels \texttt{Date} lässt sich die aktuelle Uhrzeit auslesen und in der gewünschten Form darstellen.
+Die Uhrzeit wird mithilfe einer \texttt{Timer}-Komponente jede Sekunde aktualisiert.
 
 Hier ist auch die Erweiterung um den Sekundenring zu sehen, der die aktuelle Sekunde anzeigt.
 Für die Darstellung des Sekundenrings wurde eine eigene Komponente \texttt{SecondsRing.qml} erstellt.
 Die Umsetzung dieser Komponente wurde mittels \texttt{Shape} und \texttt{ShapePath} realisiert.
-Hierbei wird der Winkel des Kreises anhand der aktuellen Sekunde berechnet und der Kreis entsprechend gezeichnet.
+Hierbei stellt Shape die Grundlage für das Zeichnen von Formen dar. ShapePath wird verwendet, um die Form des Kreises zu definieren.
+Der Kreis wird mittels \texttt{PathArc} gezeichnet, der einen Bogen beschreibt. 
+Hier lässt sich die Property \texttt{startAngle} und \texttt{sweepAngle} einstellen, um den Winkel des Bogens zu bestimmen.
+Der Winkel des Kreises wird anhand der aktuellen Sekunde berechnet und der Kreis entsprechend gezeichnet.
 
 \subsection{Alarm Setting Page}
-% @ai hier bild von der Alarm Setting Page einfügen
-%\bild{}{}{}
+\bild{desktop_03_einstellungen_snooze_640x480.png}{Einstellung der Alarmzeit und der Snooze-Dauer über die SpinBox (Linux-Desktop).}{fig:alarmeinstellung}
 Auch für diese Seite wurde der Hintergrund mittels der Komponente \texttt{BackgroundImageAnimation.qml} animiert.
 Die Einstellfläche für die Alarmzeit wurde mittels \texttt{Rectangle} und \texttt{ColumnLayout} erstellt.
 Die Alarmzeit wird mittels \texttt{Tumbler} für Stunden und Minuten eingestellt.
-Auf dieser Seite befindet sich die 2. Idee die umgesetzt wurde.
-Die Snooze Zeit wird hier mittels \texttt{SpinBox} eingestellt.
-Die \texttt{SpinBox} wurde deswegen gewählt, da keine Tastatur für die Bedienung notwendig ist und somit die Bedienung einfacher ist.
-Hier lässt sich einfach die Snooze Zeit in Minuten einstellen.
+Auf dieser Seite befindet sich die zweite Idee, die umgesetzt wurde.
+Die Snooze-Zeit wird hier mittels \texttt{SpinBox} eingestellt.
+Die \texttt{SpinBox} wurde gewählt, da für ihre Bedienung keine Tastatur notwendig ist und die Bedienung somit einfacher ist.
+Hier lässt sich einfach die Snooze-Zeit in Minuten einstellen.
 Wenn der Alarm aktiviert wurde, sind die beiden \texttt{Tumbler} gesperrt und können nicht mehr verändert werden.
 Somit ist gewährleistet, dass die Alarmzeit nicht mehr verändert werden kann, wenn der Alarm aktiviert ist.
 
 \subsection{LED Setting Page}
-% @ai hier bild von der LED Setting Page einfügen
-%\bild{}{}{}
-Hier wurde für die LED Steuerung eine eigene Komponente \texttt{LedControl.qml} erstellt.
-Diese wird auf der Seite 3 Mal verwendet, da die LED Steuerung für die 3 LEDs separat eingestellt werden kann.
-Die Icons der Leds wurde von der Seite \url{https://fonts.google.com/icons} bezogen.
+\bild{desktop_04_leds_640x480.png}{LED-Steuerung: LED1 eingeschaltet, LED2 und LED3 ausgeschaltet (Linux-Desktop).}{fig:leds}
+Hier wurde für die LED-Steuerung eine eigene Komponente \texttt{LedControl.qml} erstellt.
+Diese wird auf der Seite dreimal verwendet, da die LED-Steuerung für die drei LEDs separat eingestellt werden kann.
+Die Icons der LEDs wurden von der Seite \url{https://fonts.google.com/icons} bezogen.
 Hier wird beim Aktivieren des Schalters die LED eingefärbt und beim Deaktivieren wird die LED wieder grau dargestellt.
 
 \subsection{Alarm Page}
-% @ai hier bild von der Alarm Page einfügen
-%\bild{}{}{}
+\bild{desktop_11_alarm_snooze_640x480.png}{Alarmanzeige mit Snooze-Taste (Linux-Desktop).}{fig:alarm}
 Der Alarm wurde als eigene Seite umgesetzt, die beim Auslösen des Alarms angezeigt wird.
-Diese Seite wird beim Klicken auf die Seite verlassen und die Alarm Setting Page wird angezeigt.
-Weiters befindet sich hier auch der Snooze Button, Welcher beim Klicken auf die Aktuelle Uhrzeit wechselt und den Timer 
-für den Alarm um die eingestellte Snooze Zeit verlängert.
-Die Animation des Alarm wurde, wie in der Aufgabenstellung beschrieben, mittels \texttt{PropertyAnimation} und \texttt{ColorAnimation} umgesetzt.
+Beim Klicken auf die Alarmseite wird diese verlassen und die Seite mit den Alarm-Einstellungen angezeigt.
+Weiters befindet sich hier der Snooze-Button, der beim Anklicken zur Anzeige der aktuellen Uhrzeit wechselt und den Timer
+für den Alarm um die eingestellte Snooze-Zeit verlängert.
+Die Animation des Alarms wurde, wie in der Aufgabenstellung beschrieben, mittels \texttt{PropertyAnimation} und \texttt{ColorAnimation} umgesetzt.
 Diese werden parallel ausgeführt und wechseln die Hintergrundfarbe von Weiß auf Gelb und wieder zurück.
 
-% @ai hier bild von der Alarm Page einfügen
-% @ai in jeweils 2 Unterschiedlichen Zuständen damit man die Animation sieht
-%\bild{}{}{}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\linewidth]{bilder/desktop_10_alarm_klein_640x480.png}\hfill
+  \includegraphics[width=0.48\linewidth]{bilder/desktop_11_alarm_snooze_640x480.png}
+  \caption{Zwei Phasen der Alarmanimation: kleines Symbol auf hellem Hintergrund und großes Symbol auf gelbem Hintergrund (Linux-Desktop).}
+  \label{fig:alarm-animation}
+\end{figure}
 
 \section{UI bei unterschiedlichen Bildschirmgrößen}
 
-% @ai hier bild von der Current Time Page bei unterschiedlichen Bildschirmgrößen einfügen
-%\bild{}{}{}
-
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth,height=0.23\textheight,keepaspectratio]{bilder/desktop_06_uhrzeit_1024x600.png}
+  \par\smallskip
+  {\small Fenstergröße: $1024\times600$ Pixel}\par\medskip
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{bilder/desktop_07_uhrzeit_480x320.png}
+    \par\smallskip
+    {\small Fenstergröße: $480\times320$ Pixel}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{bilder/desktop_09_uhrzeit_320x240.png}
+    \par\smallskip
+    {\small Fenstergröße: $320\times240$ Pixel}
+  \end{minipage}
+  \caption{Uhrzeitseite bei drei Fenstergrößen auf dem Linux-Desktop. Die Abbildungen sind für die Darstellung im Dokument unterschiedlich vergrößert. Bei kleinen Fenstern wird der Seiteninhalt proportional skaliert.}
+  \label{fig:fenstergroessen}
+\end{figure}
+\clearpage
 \section{Ausführung am Raspberry Pi}
-% @ai hier bilder von der Ausführung am Raspberry Pi einfügen
+Die folgenden Fotos zeigen die Anwendung auf dem Raspberry Pi.
+\subsection{Uhrzeit und Navigation}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI Clock.jpeg}
+  \caption{Uhrzeitseite mit Sekundenring auf dem Raspberry Pi.}
+  \label{fig:rpi-uhrzeit}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI Drawer open.jpeg}
+  \caption{Geöffnetes Navigationsmenü auf dem Raspberry Pi.}
+  \label{fig:rpi-menue}
+\end{figure}
+
+\subsection{Alarm-Einstellungen}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI Alarm Setting Alarm not active.jpeg}
+  \caption{Alarm deaktiviert: Die Uhrzeit kann eingestellt werden. Die Snooze-Dauer beträgt zwei Minuten.}
+  \label{fig:rpi-alarm-aus}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI Alarmsetting Alarm active.jpeg}
+  \caption{Alarm aktiviert: Die Tumbler zur Einstellung der Uhrzeit sind gesperrt.}
+  \label{fig:rpi-alarm-ein}
+\end{figure}
+
+\subsection{LED-Steuerung}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=0,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI_LED_Page_off.jpeg}
+  \caption{Alle drei LEDs sind ausgeschaltet und werden ausgegraut dargestellt.}
+  \label{fig:rpi-led-aus}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI_LED_Page_one_on.jpeg}
+  \caption{LED1 ist eingeschaltet, LED2 und LED3 sind ausgeschaltet.}
+  \label{fig:rpi-led-eine}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=0,width=0.85\linewidth,height=0.30\textheight,keepaspectratio]{bilder/RPI All LED selected.jpeg}
+  \caption{Alle drei LEDs sind eingeschaltet und werden in ihren jeweiligen Farben dargestellt.}
+  \label{fig:rpi-led-alle}
+\end{figure}
+
+\section{Erweiterungen}
+\subsection{Sekundenring}
+\bild{desktop_01_uhrzeit_640x480.png}{Erweiterung Sekundenring auf der Uhrzeitseite (Linux-Desktop).}{fig:erweiterung-sekundenring}
+Der Sekundenring wurde gewählt, da er die aktuelle Sekunde ansprechend darstellt und somit die aktuelle Uhrzeit besser visualisiert.
+Hier wurde darauf geachtet, dass der Sekundenring nicht die gesamte Uhrzeit verdeckt, sondern nur außen um die Uhrzeit herum angezeigt wird.
+Die Farbe des Sekundenrings wurde gemäß des Material Designs gewählt, diese entspricht der Akzentfarbe der Anwendung.
+\subsection{Snooze-Dauer}
+\bild{desktop_11_alarm_snooze_640x480.png}{Erweiterung Snooze: Taste auf der Alarmseite (Linux-Desktop).}{fig:erweiterung-snooze}
+Die Snooze-Dauer wurde gewählt, da sie eine wichtige Funktion eines Weckers darstellt, denn selten will man sofort nach dem Alarm aufstehen.
+Zumindest ist es in der Praxis so, dass man den Alarm auf Snooze stellt und noch ein paar Minuten weiterschläft.
+Hier lässt sich zusätzlich noch die Snooze-Dauer einstellen, um die Zeitspanne zu bestimmen, wie lange der Alarm pausiert werden soll.
+Der Button für Snooze wurde bewusst nicht zu groß gewählt, sodass es zu keiner unbeabsichtigten Aktivierung kommt, wenn man die Alarmseite verlässt.
+
+

@@ -25,7 +25,7 @@ qt_add_qml_module(appDigital_Alarm_Clock
         QML_FILES DrawerButton.qml
         QML_FILES CurrentTimePage.qml
         QML_FILES AlarmSettingPage.qml
-        QML_FILES LEDPage.qml
+        QML_FILES LedPage.qml
 
     RESOURCES
             img/icons/lightbulb.svg

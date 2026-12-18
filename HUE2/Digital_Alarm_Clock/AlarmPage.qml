@@ -4,109 +4,112 @@ import QtQuick.Controls
 Item {
     id: root
 
-    property int snozzeTime;
     readonly property int pulseDuration: 1000
+    property int snoozeMinutes
 
-    signal clicked()
-    signal snoozeClicked()
+    signal clicked
+    signal snoozeClicked
 
     Rectangle {
         id: background
+
         anchors.fill: parent
         color: "white"
 
-        MouseArea{
+        MouseArea {
             anchors.fill: parent
-            onClicked: root.clicked();
+
+            onClicked: root.clicked()
         }
 
         Rectangle {
             id: alarmIcon
 
             anchors.centerIn: parent
-
-            width: Math.min(root.width, root.height)
+            color: "black"
             height: width
             radius: width / 2
-
-            color: "black"
             scale: 0.1
+            width: Math.min(root.width, root.height)
 
             Text {
                 id: exclamation
-                anchors.centerIn: parent
 
-                text: "!"
+                anchors.centerIn: parent
+                color: "white"
                 font.bold: true
                 font.pixelSize: alarmIcon.height * 0.8
-                color: "white"
+                text: "!"
             }
         }
+
         Button {
-            anchors.horizontalCenter: parent.horizontalCenter;
-            anchors.bottom: parent.bottom;
-            id: snoozeBtn
-            text: "Snooze " + snozzeTime + "min";
-            onClicked: snoozeClicked();
+            id: snoozeButton
+
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Snooze " + root.snoozeMinutes + "min"
+
+            onClicked: root.snoozeClicked()
         }
     }
 
     SequentialAnimation {
-            running: root.visible
-            loops: Animation.Infinite
+        loops: Animation.Infinite
+        running: root.visible
 
-            ParallelAnimation {
-                PropertyAnimation {
-                    target: alarmIcon
-                    property: "scale"
-                    from: 0.1
-                    to: 1.0
-                    duration: root.pulseDuration
-                    easing.type: Easing.InOutQuad
-                }
-
-                ColorAnimation {
-                    target: background
-                    property: "color"
-                    from: "white"
-                    to: "yellow"
-                    duration: root.pulseDuration
-                }
-
-                ColorAnimation {
-                    target: exclamation
-                    property: "color"
-                    from: "white"
-                    to: "red"
-                    duration: root.pulseDuration
-                }
+        ParallelAnimation {
+            PropertyAnimation {
+                duration: root.pulseDuration
+                easing.type: Easing.InOutQuad
+                from: 0.1
+                property: "scale"
+                target: alarmIcon
+                to: 1.0
             }
 
-            ParallelAnimation {
-                PropertyAnimation {
-                    target: alarmIcon
-                    property: "scale"
-                    from: 1.0
-                    to: 0.1
-                    duration: root.pulseDuration
-                    easing.type: Easing.InOutQuad
-                }
+            ColorAnimation {
+                duration: root.pulseDuration
+                from: "white"
+                property: "color"
+                target: background
+                to: "yellow"
+            }
 
-                ColorAnimation {
-                    target: background
-                    property: "color"
-                    from: "yellow"
-                    to: "white"
-                    duration: root.pulseDuration
-                }
+            ColorAnimation {
+                duration: root.pulseDuration
+                from: "white"
+                property: "color"
+                target: exclamation
+                to: "red"
+            }
+        }
 
-                ColorAnimation {
-                    target: exclamation
-                    property: "color"
-                    from: "red"
-                    to: "white"
-                    duration: root.pulseDuration
-                }
+        ParallelAnimation {
+            PropertyAnimation {
+                duration: root.pulseDuration
+                easing.type: Easing.InOutQuad
+                from: 1.0
+                property: "scale"
+                target: alarmIcon
+                to: 0.1
+            }
+
+            ColorAnimation {
+                duration: root.pulseDuration
+                from: "yellow"
+                property: "color"
+                target: background
+                to: "white"
+            }
+
+            ColorAnimation {
+                duration: root.pulseDuration
+                from: "red"
+                property: "color"
+                target: exclamation
+                to: "white"
             }
         }
     }
+}
