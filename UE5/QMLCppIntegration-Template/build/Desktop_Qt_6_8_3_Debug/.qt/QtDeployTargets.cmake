@@ -1,0 +1,2 @@
+set(__QT_DEPLOY_TARGET_appQMLCppIntegration_FILE /home/simon/Documents/GitHub/EVI5/UE5/QMLCppIntegration-Template/build/Desktop_Qt_6_8_3_Debug/appQMLCppIntegration)
+set(__QT_DEPLOY_TARGET_appQMLCppIntegration_TYPE EXECUTABLE)

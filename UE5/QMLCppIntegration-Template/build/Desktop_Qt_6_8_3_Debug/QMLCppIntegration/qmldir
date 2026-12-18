@@ -1,0 +1,5 @@
+module QMLCppIntegration
+typeinfo appQMLCppIntegration.qmltypes
+prefer :/QMLCppIntegration/
+Main 1.0 Main.qml
+

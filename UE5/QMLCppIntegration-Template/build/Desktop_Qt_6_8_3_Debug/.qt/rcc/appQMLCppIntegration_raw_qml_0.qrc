@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/QMLCppIntegration/">
+    <file alias="Main.qml">/home/simon/Documents/GitHub/EVI5/UE5/QMLCppIntegration-Template/Main.qml</file>
+  </qresource>
+</RCC>
+
