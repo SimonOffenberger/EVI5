@@ -9,7 +9,7 @@ Item {
     property alias hours: hourTumbler.currentIndex
     property alias minutes: minuteTumbler.currentIndex
     property alias alarmEnabled: alarmSwitch.checked
-    readonly property int snozzeTime: snoozeTimeInput.acceptableInput ? Number(snoozeTimeInput.text): defaultSnoozeMinutes;
+    readonly property int snozzeTime: snoozeTimeInput.value
 
     readonly property int hoursPerDay: 24
     readonly property int minutesPerHour: 60
@@ -31,6 +31,7 @@ Item {
 
 
     Rectangle{
+        id: rect
         color: Material.background
         anchors.centerIn: parent
         width: 240
@@ -39,9 +40,11 @@ Item {
 
         Column {
             anchors.centerIn: parent
-            spacing: 15
+            width: parent.width - 32
+            spacing: 12
 
             Row {
+                anchors.horizontalCenter: parent.horizontalCenter
                 Tumbler {
                     id: hourTumbler
                     model: root.hoursPerDay
@@ -65,6 +68,7 @@ Item {
 
             Switch {
                 id: alarmSwitch
+                anchors.horizontalCenter: parent.horizontalCenter
                 text: "Alarm aktivieren"
                 onCheckedChanged: {
                     if(checked){
@@ -76,17 +80,23 @@ Item {
                 }
             }
             Column {
-                Label{
-                    text: "Snooze Zeit [min]:"
-                }
-                TextField {
-                    id: snoozeTimeInput
-                    text: root.defaultSnoozeMinutes.toString()
+                width: parent.width
+                spacing: 6
 
-                    validator: IntValidator{
-                        bottom: 1
-                        top: 60
-                    }
+                Label{
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                    text: "Snooze-Zeit (Minuten)"
+                }
+                SpinBox {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    id: snoozeTimeInput
+                    width: parent.width
+                    from: 1
+                    to: 60
+                    value: root.defaultSnoozeMinutes
+                    editable: false
+                    onValueModified: console.debug("[Snooze] Dauer eingestellt:", value, "Minuten")
                 }
             }
         }

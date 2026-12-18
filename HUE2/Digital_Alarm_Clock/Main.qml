@@ -17,8 +17,10 @@ ApplicationWindow {
     Material.primary: Material.BlueGrey
     color: Material.background
 
-    readonly property string drawerIcon: "\u2630"
-    readonly property string backIcon: "\u25C0"
+    readonly property string drawerIcon: "\u2261"
+    readonly property string backIcon: "<"
+
+    Component.onCompleted: console.debug("[App] Digital Alarm Clock gestartet")
 
     header: ToolBar {
         Label {
@@ -30,7 +32,6 @@ ApplicationWindow {
             anchors.verticalCenter: parent.verticalCenter
             text: drawer.position ? backIcon : drawerIcon
             onClicked: {
-                console.log ("drawer:" + drawer.position);
                 drawer.position === 1 ? drawer.close() : drawer.open()
             }
         }
@@ -43,13 +44,16 @@ ApplicationWindow {
         y: header.height
         Material.roundedScale: Material.NotRounded
 
+        onOpened: console.debug("[Navigation] Menü geöffnet")
+        onClosed: console.debug("[Navigation] Menü geschlossen")
+
         ListView {
             id: listView
             anchors.fill: parent
 
             model: ListModel {
                 ListElement {
-                    icon: "\u25F7"
+                    icon: "\u231A\uFE0E"
                     description: "Uhrzeit"
                 }
                 ListElement {
@@ -97,6 +101,7 @@ ApplicationWindow {
         repeat: false
         running: alarmActive
         onTriggered: {
+            console.debug("[Alarm] Ausgelöst um", Qt.formatDateTime(new Date(), "dd.MM.yyyy hh:mm:ss"))
             stackLayout.currentIndex = window.alarmPageIndex;
         }
     }
@@ -105,6 +110,8 @@ ApplicationWindow {
         id: stackLayout
         anchors.fill: parent
         currentIndex: initialPage
+        onCurrentIndexChanged: console.debug("[Navigation] Seite:",
+            window.pageTitles ? window.pageTitles[currentIndex] : currentIndex)
 
         CurrentTimePage{
             id:timePage
@@ -119,10 +126,13 @@ ApplicationWindow {
                     nextAlarm.setHours(alarmPage.hours + window.hoursPerDay, alarmPage.minutes, 0)
                 window.timeTillAlarm = (nextAlarm - now) / window.millisecondsPerSecond
                 window.alarmActive = true
+                console.debug("[Alarm] Aktiviert für", Qt.formatDateTime(nextAlarm, "dd.MM.yyyy hh:mm:ss"),
+                              "- Restzeit:", window.timeTillAlarm, "Sekunden")
             }
             onUnChecked: {
                 window.alarmActive = false
                 window.timeTillAlarm = 0
+                console.debug("[Alarm] Deaktiviert")
             }
         }
         LEDPage{
@@ -132,6 +142,7 @@ ApplicationWindow {
             id:alarm
             snozzeTime: alarmPage.snozzeTime;
             onClicked:{
+                console.debug("[Alarm] Anzeige per Berührung beendet")
                 stackLayout.currentIndex = window.alarmSettingsPageIndex
             }
             onSnoozeClicked:{
@@ -141,6 +152,7 @@ ApplicationWindow {
                 window.timeTillAlarm = alarmPage.snozzeTime * window.secondsPerMinute
                 window.alarmActive = true
                 alarmTimer.restart()
+                console.debug("[Snooze] Timer neu gestartet für", alarmPage.snozzeTime, "Minuten")
             }
         }
     }

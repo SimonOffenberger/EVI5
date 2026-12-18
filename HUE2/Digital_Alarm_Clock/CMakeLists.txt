@@ -28,6 +28,7 @@ qt_add_qml_module(appDigital_Alarm_Clock
         QML_FILES LEDPage.qml
 
     RESOURCES
+            img/icons/lightbulb.svg
             img/Background_Uhrzeit_1.png
             img/Background_Uhrzeit_2.png
             QML_FILES SecondsRing.qml

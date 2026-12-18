@@ -45,7 +45,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
 
             text: Qt.formatTime(root.currentDate, "hh:mm:ss")
-            font.pixelSize: 100
+            font.pixelSize: 72
         }
 
         Label {
@@ -54,7 +54,7 @@ Item {
             text: root.currentDate.toLocaleDateString(
                       Qt.locale("de_AT"), "dddd, dd.MM.yyyy")
 
-            font.pixelSize: 40
+            font.pixelSize: 32
         }
     }
 

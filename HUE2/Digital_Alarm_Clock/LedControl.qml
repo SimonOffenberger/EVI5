@@ -6,9 +6,14 @@ Row {
     id: root
     property string txt
     property bool checked: false
-    property string icontxt: "💡︎"
+    property url iconSource: "img/icons/lightbulb.svg"
     property color ledColor: "green"
     spacing: 20
+
+    onCheckedChanged: {
+        if (root.txt)
+            console.debug("[LED]", root.txt, root.checked ? "ein" : "aus")
+    }
 
     Label {
         anchors.verticalCenter: ledSwitch.verticalCenter
@@ -26,11 +31,17 @@ Row {
         height: 64
     }
 
-    Label {
+    ToolButton {
         anchors.verticalCenter: ledSwitch.verticalCenter
-        text: root.icontxt
-        font.pixelSize: 72
-        color: ledSwitch.checked ? root.ledColor : "gray";
-        TapHandler { onTapped: root.checked = !root.checked }
+        width: 72
+        height: width
+        padding: 0
+        text: root.txt
+        display: AbstractButton.IconOnly
+        icon.source: root.iconSource
+        icon.width: width
+        icon.height: height
+        icon.color: root.checked ? root.ledColor : "gray"
+        onClicked: root.checked = !root.checked
     }
 }

@@ -8,6 +8,7 @@ Item {
     readonly property int pulseDuration: 1000
 
     signal clicked()
+    signal snoozeClicked()
 
     Rectangle {
         id: background
