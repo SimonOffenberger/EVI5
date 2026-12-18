@@ -37,20 +37,17 @@ Item {
             interval: 1000
             running: true
             repeat: true
-
             onTriggered: root.currentDate = new Date()
         }
 
         Label {
             anchors.horizontalCenter: parent.horizontalCenter
-
             text: Qt.formatTime(root.currentDate, "hh:mm:ss")
             font.pixelSize: 72
         }
 
         Label {
             anchors.horizontalCenter: parent.horizontalCenter
-
             text: root.currentDate.toLocaleDateString(
                       Qt.locale("de_AT"), "dddd, dd.MM.yyyy")
 
