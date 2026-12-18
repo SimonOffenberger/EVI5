@@ -1,4 +1,6 @@
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Controls.Material
 
 Item {
     id: root
@@ -20,7 +22,7 @@ Item {
         width: 430
         height: width
         backgroundColor: "transparent"
-        fillColor: "white"
+        fillColor: root.Material.accent
         seconds: root.currentDate.getSeconds()
     }
 
@@ -39,22 +41,20 @@ Item {
             onTriggered: root.currentDate = new Date()
         }
 
-        Text {
+        Label {
             anchors.horizontalCenter: parent.horizontalCenter
 
             text: Qt.formatTime(root.currentDate, "hh:mm:ss")
             font.pixelSize: 100
-            color: "white"
         }
 
-        Text {
+        Label {
             anchors.horizontalCenter: parent.horizontalCenter
 
             text: root.currentDate.toLocaleDateString(
                       Qt.locale("de_AT"), "dddd, dd.MM.yyyy")
 
             font.pixelSize: 40
-            color: "white"
         }
     }
 

@@ -1,7 +1,11 @@
 import QtQuick
+import QtQuick.Controls
 
 Item {
     id: root
+
+    property int snozzeTime;
+    readonly property int pulseDuration: 1000
 
     signal clicked()
 
@@ -37,6 +41,13 @@ Item {
                 color: "white"
             }
         }
+        Button {
+            anchors.horizontalCenter: parent.horizontalCenter;
+            anchors.bottom: parent.bottom;
+            id: snoozeBtn
+            text: "Snooze " + snozzeTime + "min";
+            onClicked: snoozeClicked();
+        }
     }
 
     SequentialAnimation {
@@ -49,7 +60,7 @@ Item {
                     property: "scale"
                     from: 0.1
                     to: 1.0
-                    duration: 1000
+                    duration: root.pulseDuration
                     easing.type: Easing.InOutQuad
                 }
 
@@ -58,7 +69,7 @@ Item {
                     property: "color"
                     from: "white"
                     to: "yellow"
-                    duration: 1000
+                    duration: root.pulseDuration
                 }
 
                 ColorAnimation {
@@ -66,7 +77,7 @@ Item {
                     property: "color"
                     from: "white"
                     to: "red"
-                    duration: 1000
+                    duration: root.pulseDuration
                 }
             }
 
@@ -76,7 +87,7 @@ Item {
                     property: "scale"
                     from: 1.0
                     to: 0.1
-                    duration: 1000
+                    duration: root.pulseDuration
                     easing.type: Easing.InOutQuad
                 }
 
@@ -85,7 +96,7 @@ Item {
                     property: "color"
                     from: "yellow"
                     to: "white"
-                    duration: 1000
+                    duration: root.pulseDuration
                 }
 
                 ColorAnimation {
@@ -93,7 +104,7 @@ Item {
                     property: "color"
                     from: "red"
                     to: "white"
-                    duration: 1000
+                    duration: root.pulseDuration
                 }
             }
         }

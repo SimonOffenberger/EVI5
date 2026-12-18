@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Material
 import QtQuick.Controls
 
 Row {
@@ -9,12 +10,11 @@ Row {
     property color ledColor: "green"
     spacing: 20
 
-    Text {
+    Label {
         anchors.verticalCenter: ledSwitch.verticalCenter
         width: 76
         text: root.txt
         font.pixelSize: 24
-        color: "gray"
         TapHandler { onTapped: root.checked = !root.checked }
     }
 
@@ -24,16 +24,13 @@ Row {
         checked: root.checked
         onToggled: root.checked = checked
         height: 64
-        Material.theme: Material.Dark
-        Material.accent: "gray"
     }
 
-    Text {
+    Label {
         anchors.verticalCenter: ledSwitch.verticalCenter
         text: root.icontxt
         font.pixelSize: 72
-        color: root.ledColor
-        opacity: ledSwitch.checked ? 1 : 0.5
+        color: ledSwitch.checked ? root.ledColor : "gray";
         TapHandler { onTapped: root.checked = !root.checked }
     }
 }

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Material
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -26,16 +27,16 @@ Item {
 
             LedControl {
                 txt: "LED1"
-                ledColor: "green"
+                ledColor: Material.color(Material.Green)
                 checked: true
             }
             LedControl {
                 txt: "LED2"
-                ledColor: "gold"
+                ledColor: Material.color(Material.Orange)
             }
             LedControl {
                 txt: "LED3"
-                ledColor: "red"
+                ledColor: Material.color(Material.Red)
             }
         }
     }

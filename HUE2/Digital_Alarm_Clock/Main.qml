@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Material
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -13,12 +14,13 @@ ApplicationWindow {
 
     Material.theme: Material.Dark
     Material.accent: Material.Purple
+    Material.primary: Material.BlueGrey
+    color: Material.background
 
     readonly property string drawerIcon: "\u2630"
     readonly property string backIcon: "\u25C0"
 
     header: ToolBar {
-        Material.primary: Material.BlueGrey
         Label {
             anchors.centerIn: parent
             text: pageTitles[stackLayout.currentIndex]
@@ -51,7 +53,7 @@ ApplicationWindow {
                     description: "Uhrzeit"
                 }
                 ListElement {
-                    icon: "\uD83D\uDD14\uFE0E"
+                    icon: "\u23F0\uFE0E"
                     description: "Alarm-Einstellung"
                 }
                 ListElement {
@@ -76,19 +78,26 @@ ApplicationWindow {
     }
 
 
-    readonly property int initialPage: 0  // variable definieren für erste Seite
+    readonly property int clockPageIndex: 0
+    readonly property int alarmSettingsPageIndex: 1
+    readonly property int alarmPageIndex: 3
+    readonly property int initialPage: clockPageIndex  // First Page
     readonly property var pageTitles: ["Aktuelle Uhrzeit", "Alarm-Einstellung","LEDs","Alarm"]
 
-    // Restzeit in Sekunden beim Einschalten des Alarms.
+    readonly property int millisecondsPerSecond: 1000
+    readonly property int secondsPerMinute: 60
+    readonly property int hoursPerDay: 24
+
     property int timeTillAlarm: 0
     property bool alarmActive: false
 
     Timer{
-        interval: window.timeTillAlarm * 1000
+        id: alarmTimer
+        interval: window.timeTillAlarm * window.millisecondsPerSecond
         repeat: false
         running: alarmActive
         onTriggered: {
-            stackLayout.currentIndex = 3;
+            stackLayout.currentIndex = window.alarmPageIndex;
         }
     }
 
@@ -105,10 +114,10 @@ ApplicationWindow {
             onChecked: {
                 const now = new Date()
                 const nextAlarm = new Date(now.getTime())
-                nextAlarm.setHours(hours, minutes, 0)
+                nextAlarm.setHours(alarmPage.hours, alarmPage.minutes, 0)
                 if (nextAlarm < now)
-                    nextAlarm.setHours(hours + 24, minutes, 0)
-                window.timeTillAlarm = (nextAlarm - now) / 1000
+                    nextAlarm.setHours(alarmPage.hours + window.hoursPerDay, alarmPage.minutes, 0)
+                window.timeTillAlarm = (nextAlarm - now) / window.millisecondsPerSecond
                 window.alarmActive = true
             }
             onUnChecked: {
@@ -121,8 +130,17 @@ ApplicationWindow {
         }
         AlarmPage{
             id:alarm
+            snozzeTime: alarmPage.snozzeTime;
             onClicked:{
-                stackLayout.currentIndex = 1
+                stackLayout.currentIndex = window.alarmSettingsPageIndex
+            }
+            onSnoozeClicked:{
+                stackLayout.currentIndex = window.clockPageIndex;
+
+                // Snooze starts now, even when the original alarm rang earlier.
+                window.timeTillAlarm = alarmPage.snozzeTime * window.secondsPerMinute
+                window.alarmActive = true
+                alarmTimer.restart()
             }
         }
     }

@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Material
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -24,7 +25,7 @@ Item {
         contentItem: Row {
             spacing: 12
 
-            Text {
+            Label {
                 width: root.iconSize
                 anchors.verticalCenter: parent.verticalCenter
 
@@ -34,7 +35,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
             }
 
-            Text {
+            Label {
                 anchors.verticalCenter: parent.verticalCenter
 
                 text: root.text

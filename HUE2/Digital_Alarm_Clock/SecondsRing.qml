@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls.Material
 import QtQuick.Shapes
 
 Item {
@@ -7,8 +8,8 @@ Item {
     property int seconds: 0
     property int lineWidth: 8
     property int startAnglePos: -90
-    property string fillColor: "whilte"
-    property string backgroundColor: "transparent"
+    property color fillColor: Material.accent
+    property color backgroundColor: "transparent"
 
     Shape {
         anchors.fill: parent
